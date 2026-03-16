@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>123Travaux</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+    .logo {
+      font-size: 32px;
+      font-weight: 800;
+    }
+    .logo .orange { color: #f97316; }
+    .logo .blue { color: #0f172a; }
+    nav a {
+      text-decoration: none;
+      color: #334155;
+      margin-left: 24px;
+      font-weight: 600;
+    }
+    .hero {
+      background: linear-gradient(135deg, #fff7ed, #ffffff, #eff6ff);
+      padding: 80px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #ffedd5;
+      color: #ea580c;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+    h1 {
+      font-size: 56px;
+      line-height: 1.1;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+    h1 span { color: #f97316; }
+    .hero p {
+      font-size: 20px;
+      color: #475569;
+      margin-bottom: 28px;
+      max-width: 700px;
+    }
+    .buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .btn-primary {
+      background: #f97316;
+      color: white;
+    }
+    .btn-secondary {
+      background: white;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+    .tags {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      background: white;
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    .demo-box {
+      background: #0f172a;
+      color: white;
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .demo-box small {
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .demo-box h3 {
+      font-size: 28px;
+      margin: 10px 0;
+    }
+    .demo-item {
+      background: rgba(255,255,255,0.1);
+      padding: 14px;
+      border-radius: 16px;
+      margin-top: 12px;
+    }
+    section {
+      padding: 80px 0;
+    }
+    .section-title {
+      font-size: 40px;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+    .section-top {
+      color: #f97316;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .service-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: #ffedd5;
+      color: #ea580c;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .light {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .list-item {
+      display: flex;
+      gap: 14px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .check {
+      width: 30px;
+      height: 30px;
+      background: #f97316;
+      color: white;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .step-number {
+      width: 44px;
+      height: 44px;
+      background: #0f172a;
+      color: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .dark-card {
+      background: #0f172a;
+      color: white;
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
+    }
+    .dark-card .list-item {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.08);
+      color: white;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .stat {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .stat strong {
+      font-size: 36px;
+      display: block;
+      color: #0f172a;
+    }
+    .contact {
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      color: white;
+    }
+    .contact-card {
+      background: white;
+      color: #0f172a;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+    .form-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .full {
+      grid-column: 1 / -1;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      font-size: 15px;
+      background: #fff;
+    }
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+    .hint {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 8px;
+    }
+    .phone {
+      font-size: 42px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 12px 0 24px;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 0;
+      font-size: 14px;
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .two-cols, .stats, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 { font-size: 40px; }
+      .section-title { font-size: 30px; }
+      .phone { font-size: 32px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+       <img src="logo.png" alt="123Travaux" style="height:100px; width:auto;">
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#clients">Clients</a>
+        <a href="#artisans">Artisans</a>
+        <a href="#contact">Contact</a>
+        <a href="#demande">Demande travaux</a>
+        <a href="#inscription">Inscription artisan</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Dépannage • Rénovation • Construction</div>
+        <h1>Besoin d’un artisan <span>rapidement</span> ?</h1>
+        <p>123Travaux met en relation les particuliers avec des artisans fiables pour le dépannage, la rénovation et les travaux du quotidien.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#contact">Faire une demande</a>
+          <a class="btn btn-secondary" href="#artisans">Rejoindre comme artisan</a>
+        </div>
+        <div class="tags">
+          <div class="tag">Plomberie</div>
+          <div class="tag">Électricité</div>
+          <div class="tag">Serrurerie</div>
+          <div class="tag">Carrelage</div>
+          <div class="tag">Peinture</div>
+          <div class="tag">Rénovation</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="demo-box">
+          <small>Exemple de demande</small>
+          <h3>Fuite d’eau urgente</h3>
+          <p>Mantes-la-Jolie • Intervention souhaitée aujourd’hui</p>
+          <div class="demo-item">
+            <strong>Plombier disponible</strong><br />
+            Réponse rapide • Contact direct
+          </div>
+          <div class="demo-item">
+            <strong>Projet rénovation</strong><br />
+            Salle de bain • Carrelage • Peinture
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong style="color:#f97316;">2</strong>
+            Rubriques principales
+          </div>
+          <div class="stat">
+            <strong>78</strong>
+            Zone de lancement
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-top">Services</div>
+      <h2 class="section-title">Une seule plateforme pour tous vos travaux</h2>
+      <div class="grid-3">
+        <div class="service-card"><div class="service-icon">P</div><h3>Plomberie</h3><p>Trouvez rapidement un plombier pour vos urgences ou installations.</p></div>
+        <div class="service-card"><div class="service-icon">É</div><h3>Électricité</h3><p>Besoin d’un électricien pour une panne, une pose ou une remise aux normes.</p></div>
+        <div class="service-card"><div class="service-icon">S</div><h3>Serrurerie</h3><p>Intervention rapide pour serrure bloquée, porte claquée ou remplacement.</p></div>
+        <div class="service-card"><div class="service-icon">C</div><h3>Carrelage</h3><p>Pour vos poses, réparations et rénovations de sols ou murs.</p></div>
+        <div class="service-card"><div class="service-icon">P</div><h3>Peinture</h3><p>Donnez un coup de neuf à votre intérieur avec des artisans qualifiés.</p></div>
+        <div class="service-card"><div class="service-icon">R</div><h3>Rénovation</h3><p>Un projet plus gros ? Trouvez le bon artisan pour rénover votre bien.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients" class="light">
+    <div class="container two-cols">
+      <div>
+        <div class="section-top">Pour les clients</div>
+        <h2 class="section-title">Trouvez un artisan sans perdre de temps</h2>
+        <div class="list-item"><div class="check">✓</div><div>Des artisans proches de chez vous</div></div>
+        <div class="list-item"><div class="check">✓</div><div>Intervention rapide selon disponibilité</div></div>
+        <div class="list-item"><div class="check">✓</div><div>Demande simple en quelques clics</div></div>
+        <div class="list-item"><div class="check">✓</div><div>Contact direct par téléphone</div></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size: 28px; margin-bottom: 24px; color:#0f172a;">Comment ça marche ?</h3>
+        <div class="step"><div class="step-number">1</div><div><strong>Décrivez votre besoin</strong><br />Expliquez votre problème ou votre projet.</div></div>
+        <div class="step"><div class="step-number">2</div><div><strong>Recevez un contact artisan</strong><br />Nous vous orientons vers un pro adapté à votre besoin.</div></div>
+        <div class="step"><div class="step-number">3</div><div><strong>Planifiez l’intervention</strong><br />Vous échangez directement pour fixer le rendez-vous.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="artisans">
+    <div class="container two-cols">
+      <div class="dark-card">
+        <div class="section-top" style="color:#fdba74;">Pour les artisans</div>
+        <h2 class="section-title" style="color:white;">Développez votre activité avec 123Travaux</h2>
+        <div class="list-item">Recevez de nouvelles demandes de clients</div>
+        <div class="list-item">Développez votre chiffre d’affaires</div>
+        <div class="list-item">Choisissez les missions qui vous intéressent</div>
+        <div class="list-item">Inscription simple et rapide</div>
+      </div>
+      <div>
+        <p style="font-size:20px; color:#475569;">Rejoignez les premiers artisans partenaires de la plateforme et recevez des demandes qualifiées dans votre secteur.</p>
+        <div class="stats">
+          <div class="stat"><strong style="color:#f97316;">0€</strong>Inscription au lancement</div>
+          <div class="stat"><strong>24h</strong>Réponse rapide aux demandes</div>
+        </div>
+        <div class="card" style="margin-top: 24px;">
+          <h3 style="margin-bottom: 10px; color:#0f172a;">Métiers recherchés au départ</h3>
+          <p>Plombiers, électriciens, carreleurs, peintres, maçons, plaquistes, serruriers et ravaleurs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demande">
+    <div class="container two-cols">
+      <div>
+        <div class="section-top">Demande travaux</div>
+        <h2 class="section-title">Décrivez votre besoin en quelques minutes</h2>
+        <p style="font-size:20px; color:#475569;">Qu’il s’agisse d’un dépannage urgent, d’une rénovation ou d’un projet plus important, remplissez ce formulaire pour être recontacté rapidement.</p>
+        <div class="list-item"><div class="check">✓</div><div>Dépannage, rénovation ou construction</div></div>
+        <div class="list-item"><div class="check">✓</div><div>Ajoutez tous les détails utiles pour gagner du temps</div></div>
+        <div class="list-item"><div class="check">✓</div><div>Nous vous orientons vers un artisan adapté</div></div>
+      </div>
+      <div class="form-card">
+        <h3 style="font-size: 28px; margin-bottom: 24px; color:#0f172a;">Formulaire client</h3>
+        <form action="https://formsubmit.co/123travaux78@gmail.com" method="POST">
+
+<div class="form-grid">
+
+<div>
+<label>Nom</label>
+<input type="text" name="nom" placeholder="Votre nom" required>
+</div>
+
+<div>
+<label>Téléphone</label>
+<input type="tel" name="telephone" placeholder="Votre numéro" required>
+</div>
+
+<div>
+<label>Ville</label>
+<input type="text" name="ville" placeholder="Votre ville" required>
+</div>
+
+<div>
+<label>Type de demande</label>
+<select name="type_demande">
+<option>Dépannage urgent</option>
+<option>Rénovation</option>
+<option>Construction</option>
+<option>Autre</option>
+</select>
+</div>
+
+<div class="full">
+<label>Métier recherché</label>
+<select name="metier">
+<option>Plombier</option>
+<option>Électricien</option>
+<option>Serrurier</option>
+<option>Carreleur</option>
+<option>Peintre</option>
+<option>Maçon</option>
+<option>Plaquiste</option>
+<option>Ravaleur</option>
+</select>
+</div>
+
+<div class="full">
+<label>Description</label>
+<textarea name="description" placeholder="Expliquez votre besoin..."></textarea>
+</div>
+
+<input type="hidden" name="_subject" value="Nouvelle demande client 123Travaux">
+<input type="hidden" name="_captcha" value="false">
+
+<div class="full">
+<button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;">
+Envoyer la demande
+</button>
+</div>
+
+</div>
+</form>
+ 
+
+      </div>
+    </div>
+  </section>
+
+  <section id="inscription" class="light">
+    <div class="container two-cols">
+      <div>
+        <div class="section-top">Inscription artisan</div>
+        <h2 class="section-title">Rejoignez les premiers artisans partenaires</h2>
+        <p style="font-size:20px; color:#475569;">Recevez de nouvelles demandes clients dans votre secteur et développez votre activité avec 123Travaux.</p>
+        <div class="list-item"><div class="check">✓</div><div>Inscription simple et rapide</div></div>
+        <div class="list-item"><div class="check">✓</div><div>Choisissez les missions qui vous intéressent</div></div>
+        <div class="list-item"><div class="check">✓</div><div>Développez votre chiffre d’affaires localement</div></div>
+      </div>
+      <div class="form-card">
+        <h3 style="font-size: 28px; margin-bottom: 24px; color:#0f172a;">Formulaire artisan</h3>
+        <form action="https://formsubmit.co/123travaux78@gmail.com" method="POST">
+
+<div class="form-grid">
+
+<div>
+<label>Nom / Société</label>
+<input type="text" name="societe" placeholder="Nom ou entreprise" required>
+</div>
+
+<div>
+<label>Téléphone</label>
+<input type="tel" name="telephone" placeholder="Votre numéro" required>
+</div>
+
+<div>
+<label>Email</label>
+<input type="email" name="email" placeholder="Votre email" required>
+</div>
+
+<div>
+<label>Zone d’intervention</label>
+<input type="text" name="zone" placeholder="Ex : Mantes-la-Jolie / 78" required>
+</div>
+
+<div class="full">
+<label>Métier</label>
+<select name="metier">
+<option>Plombier</option>
+<option>Électricien</option>
+<option>Serrurier</option>
+<option>Carreleur</option>
+<option>Peintre</option>
+<option>Maçon</option>
+<option>Plaquiste</option>
+<option>Ravaleur</option>
+</select>
+</div>
+
+<div class="full">
+<label>Présentation</label>
+<textarea name="presentation" placeholder="Présentez votre activité"></textarea>
+</div>
+
+<input type="hidden" name="_subject" value="Nouvelle inscription artisan 123Travaux">
+<input type="hidden" name="_captcha" value="false">
+
+<div class="full">
+<button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;">
+Rejoindre 123Travaux
+</button>
+</div>
+
+</div>
+</form>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container two-cols">
+      <div>
+        <div class="section-top" style="color:#ffedd5;">Contact</div>
+        <h2 class="section-title" style="color:white;">Prêt à lancer 123Travaux ?</h2>
+        <p style="font-size:20px; color:#fff7ed;">Pour une demande client ou pour rejoindre la plateforme en tant qu’artisan, contactez-nous directement.</p>
+      </div>
+      <div class="contact-card">
+        <div style="text-transform:uppercase; letter-spacing:2px; font-size:14px; color:#64748b; font-weight:800;">Téléphone</div>
+        <div class="phone">06 64 08 31 94</div>
+        <div class="buttons">
+          <a class="btn btn-primary" href="tel:0664083194">Appeler maintenant</a>
+          <a class="btn btn-secondary" href="#demande">Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2025 123Travaux — Plateforme de mise en relation artisans & clients</div>
+  </footer>
+</body>
+</html>
